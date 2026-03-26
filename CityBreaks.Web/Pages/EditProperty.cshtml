@@ -1,0 +1,39 @@
+﻿@page "{id:int}"
+@model CityBreaks.Web.Pages.EditProperty
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <form method="post">
+        <input type="hidden" asp-for="Property.Id"/>
+        <div class="form-group">
+            <label asp-for="Property.Name">Nome:</label>
+            <input asp-for="Property.Name"/>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="Property.PricePerNight">Preço por noite:</label>
+            <input asp-for="Property.PricePerNight"/>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Property.CityId">Cidade:</label>
+            <select asp-for="Property.CityId" asp-items="Model.CitiesSelectList">
+                <option value="">Selecione uma cidade</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-outline-primary">Salvar propriedade</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+﻿@page
+@model CityBreaks.Web.Pages.CreateProperty
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+</head>
+<body>
+<div>
+    <h1>Nova Propriedade</h1>
+    <form method="post">
+        <div class="form-group">
+            <label asp-for="Property.Name">Nome:</label>
+            <input asp-for="Property.Name"/>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="Property.Id">Id:</label>
+            <input asp-for="Property.Id"/>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="Property.PricePerNight">Preço por noite:</label>
+            <input asp-for="Property.PricePerNight"/>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Property.CityId">Cidade:</label>
+            <select asp-for="Property.CityId" asp-items="Model.CitiesSelectList">
+                <option value="">Selecione uma cidade</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-outline-primary">Criar propriedade</button>
+    </form>
+</div>
+</body>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</html>

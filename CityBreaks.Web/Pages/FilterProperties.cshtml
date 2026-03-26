@@ -1,0 +1,59 @@
+﻿@page
+@model CityBreaks.Web.Pages.FilterProperties
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <form method="get">
+        <div>
+            <label>Preço minimo:</label>
+            <input type="number" asp-for="MinPrice"/>
+        </div>
+        <div>
+            <label>Preço maximo:</label>
+            <input type="number" asp-for="MaxPrice"/>
+        </div>
+        <div>
+            <label>Nome da cidade:</label>
+            <input type="text" asp-for="CityName"/>
+        </div>
+        <div>
+            <label>Nome da propriedade:</label>
+            <input type="text" asp-for="PropertyName"/>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a asp-page="FilterProperties">Limpar filtros</a>
+    </form>
+    
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Cidade</th>
+            <th>Preço</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Properties)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.City.Name</td>
+                <td>@p.PricePerNight.ToString()</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>City</th>
+        <th>Country</th>
+        <th>Property</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model.Cities)
+    {
+        <tr>
+            <td>
+                <a asp-page="CityDetails" asp-route-name="@c.Name">@c.Name</a>
+            </td>
+            <td>@c.Country.CountryName</td>
+            @foreach (var p in c.Properties)
+            {
+                <td>
+                    <a asp-page="/EditProperty" asp-route-id="@p.Id">@p.Name</a>
+                    <a asp-page="DeleteProperty" asp-route-id="@p.Id" class="btn btn-outline-danger">Remover</a>
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>
